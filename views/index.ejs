@@ -1,22 +1,206 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task-1 Cognifyz-Intership</title>
+    <title>User Registration</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:400px;
+            margin:40px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        input,select{
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        .error{
+            color:red;
+        }
+
+        .success{
+            color:green;
+        }
+
+    </style>
+
 </head>
+
 <body>
-    <h1>User Registration Form</h1>
-    <form action="/submit" method="post">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" required>
-        <br><br>
 
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
-        <br><br>
+<div class="container">
 
-        <button type="submit">Submit</button>
-    </form>
+<h2>User Registration</h2>
+
+<% if(error){ %>
+
+<p class="error"><%= error %></p>
+
+<% } %>
+
+<% if(success){ %>
+
+<p class="success"><%= success %></p>
+
+<% } %>
+
+<form action="/submit" method="POST" onsubmit="return validateForm()">
+
+<input
+type="text"
+name="name"
+id="name"
+placeholder="Enter Name">
+
+<input
+type="email"
+name="email"
+id="email"
+placeholder="Enter Email">
+
+<input
+type="text"
+name="phone"
+id="phone"
+placeholder="Enter Phone">
+
+<input
+type="number"
+name="age"
+id="age"
+placeholder="Enter Age">
+
+<input
+type="password"
+name="password"
+id="password"
+placeholder="Enter Password">
+
+<input
+type="password"
+name="confirmPassword"
+id="confirmPassword"
+placeholder="Confirm Password">
+
+<select name="gender" id="gender">
+
+<option value="">Select Gender</option>
+
+<option>Male</option>
+
+<option>Female</option>
+
+</select>
+
+<button type="submit">
+
+Register
+
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+function validateForm(){
+
+const name=document.getElementById("name").value;
+
+const email=document.getElementById("email").value;
+
+const phone=document.getElementById("phone").value;
+
+const age=document.getElementById("age").value;
+
+const password=document.getElementById("password").value;
+
+const confirmPassword=document.getElementById("confirmPassword").value;
+
+const gender=document.getElementById("gender").value;
+
+if(name.length<3){
+
+alert("Name should be at least 3 characters");
+
+return false;
+
+}
+
+if(!email.includes("@")){
+
+alert("Invalid Email");
+
+return false;
+
+}
+
+if(phone.length!=10){
+
+alert("Phone should contain 10 digits");
+
+return false;
+
+}
+
+if(age<18){
+
+alert("Age should be 18 or above");
+
+return false;
+
+}
+
+if(password.length<6){
+
+alert("Password should be at least 6 characters");
+
+return false;
+
+}
+
+if(password!==confirmPassword){
+
+alert("Passwords do not match");
+
+return false;
+
+}
+
+if(gender===""){
+
+alert("Please Select Gender");
+
+return false;
+
+}
+
+return true;
+
+}
+
+</script>
+
 </body>
+
 </html>
